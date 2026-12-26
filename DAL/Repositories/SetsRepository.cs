@@ -26,7 +26,11 @@ public class SetsRepository(CrptContext context) : RepositoryBase(context), ISet
         if (setDtos.Count == 0)
             return false;
 
-        var list = setDtos.Select(MapSet).ToList();
+        var list = setDtos.Select(x=> new SetEntity()
+        {
+            SetName = x.SetName,
+            Gtin = x.Gtin
+        }).ToList();
 
         await _crptContext.AddRangeAsync(list, cancellationToken);
         return true;

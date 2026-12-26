@@ -21,15 +21,9 @@ public class NationalCatalogService(
     ICurrentUserService currentUserService)
     : INationalCatalogService
 {
-    private readonly INkHttpClient
-        _nkHttpClient = nkHttpClient ?? throw new ArgumentNullException(nameof(nkHttpClient));
-
-    private readonly ILogger<NationalCatalogService>
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-
-    private readonly ICurrentUserService _currentUserService =
-        currentUserService ?? throw new ArgumentNullException(nameof(currentUserService));
-
+    private readonly INkHttpClient _nkHttpClient = nkHttpClient ?? throw new ArgumentNullException(nameof(nkHttpClient));
+    private readonly ILogger<NationalCatalogService> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ICurrentUserService _currentUserService = currentUserService ?? throw new ArgumentNullException(nameof(currentUserService));
     private readonly CrptContext _crptContext = crptContext ?? throw new ArgumentNullException(nameof(crptContext));
 
     public async Task<GetProductListResponse?> GetProductListAsync(CancellationToken cancellationToken = default)
@@ -39,7 +33,6 @@ public class NationalCatalogService(
 
     public async Task<List<SetOptionDto>> GetSetsAsync()
     {
-        //TODO:Переделать на currentUserId
         return _crptContext.Sets.Where(x => x.UserId == _currentUserService.CurrentUser.Id).Select(x =>
             new SetOptionDto()
             {

@@ -25,7 +25,7 @@ public class Order
     /// Идентификатор склада продавца, на который поступило сборочное задание
     /// </summary>
     [JsonPropertyName("warehouseId")]
-    public int WarehouseId { get; set; }
+    public long WarehouseId { get; set; }
     /// <summary>
     /// Идентификатор поставки. Возвращается, если заказ закреплён за поставкой
     /// </summary>
@@ -56,22 +56,22 @@ public class Order
     /// Цена в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи в поле currencyCode.
     /// </summary>
     [JsonPropertyName("price")]
-    public int Price { get; set; }
+    public long Price { get; set; }
     /// <summary>
     /// Цена в валюте продажи с учетом всех скидок, сконвертированная по курсу на момент продажи в российские копейки. Предоставляется в информационных целях
     /// </summary>
     [JsonPropertyName("convertedPrice")]
-    public int ConvertedPrice { get; set; }
+    public long ConvertedPrice { get; set; }
     /// <summary>
     /// Код валюты продажи (ISO 4217)
     /// </summary>
     [JsonPropertyName("currencyCode")]
-    public int CurrencyCode { get; set; }
+    public long CurrencyCode { get; set; }
     /// <summary>
     /// Код валюты страны продавца
     /// </summary>
     [JsonPropertyName("convertedCurrencyCode")]
-    public int ConvertedCurrencyCode { get; set; }
+    public long ConvertedCurrencyCode { get; set; }
     /// <summary>
     /// Идентификатор транзакции для группировки сборочных заданий. Сборочные задания в одной корзине покупателя будут иметь одинаковый orderUID
     /// </summary>
@@ -83,7 +83,7 @@ public class Order
     /// Артикул WB
     /// </summary>
     [JsonPropertyName("nmid")]
-    public int NmId { get; set; }
+    public long NmId { get; set; }
     /// <summary>
     /// Идентификатор размера товара в системе Wildberries
     /// </summary>

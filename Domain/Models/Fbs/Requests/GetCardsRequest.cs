@@ -20,10 +20,10 @@ namespace Domain.Models.Fbs.Requests
         public string UpdatedAt { get; set; }
 
         [JsonProperty("nmID")]
-        public int NmID { get; set; }
+        public long NmID { get; set; }
 
         [JsonProperty("limit")]
-        public int Limit { get; set; } = 100;
+        public long Limit { get; set; } = 100;
     }
 
     public class Filter
@@ -35,19 +35,19 @@ namespace Domain.Models.Fbs.Requests
         public bool AllowedCategoriesOnly { get; set; }
 
         [JsonProperty("tagIDs")]
-        public List<int> TagIDs { get; set; }
+        public List<long> TagIDs { get; set; }
 
         [JsonProperty("objectIDs")]
-        public List<int> ObjectIDs { get; set; }
+        public List<long> ObjectIDs { get; set; }
 
         [JsonProperty("brands")]
         public List<string> Brands { get; set; }
 
         [JsonProperty("imtID")]
-        public int ImtID { get; set; }
+        public long ImtID { get; set; }
 
         [JsonProperty("withPhoto")]
-        public int WithPhoto { get; set; } = -1;
+        public long WithPhoto { get; set; } = -1;
     }
 
     public class Settings

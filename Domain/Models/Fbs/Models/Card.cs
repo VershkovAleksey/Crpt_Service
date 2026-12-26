@@ -15,10 +15,10 @@ namespace Domain.Models.Fbs.Models
     public class Cursor
     {
         [JsonProperty("nmID")]
-        public int NmID { get; set; }
+        public long NmID { get; set; }
 
         [JsonProperty("total")]
-        public int Total { get; set; }
+        public long Total { get; set; }
 
         [JsonProperty("updatedAt")]
         public string UpdatedAt { get; set; }
@@ -27,7 +27,7 @@ namespace Domain.Models.Fbs.Models
     public class Characteristics
     {
         [JsonProperty("id")]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -39,7 +39,7 @@ namespace Domain.Models.Fbs.Models
     public class Sizes
     {
         [JsonProperty("chrtID")]
-        public int ChrtId { get; set; }
+        public long ChrtId { get; set; }
 
         [JsonProperty("techSize")]
         public string TechSize { get; set; }
@@ -54,7 +54,7 @@ namespace Domain.Models.Fbs.Models
     public class Cards
     {
         [JsonProperty("nmID")]
-        public int NmID { get; set; }
+        public long NmID { get; set; }
 
         [JsonProperty("imtID")]
         public long ImtID { get; set; }
@@ -63,7 +63,7 @@ namespace Domain.Models.Fbs.Models
         public string NmUUID { get; set; }
 
         [JsonProperty("subjectID")]
-        public int SubjectID { get; set; }
+        public long SubjectID { get; set; }
 
         [JsonProperty("subjectName")]
         public string SubjectName { get; set; }
