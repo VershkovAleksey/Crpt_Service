@@ -51,7 +51,7 @@ public class Startup
         services.AddCors(options =>
         {
             options.AddPolicy("VuePolicy",
-                builder => builder.WithOrigins("http://213.165.218.221", "http://213.165.218.221:80", "http://localhost:8081")
+                builder => builder.WithOrigins("http://213.165.218.221", "http://213.165.218.221:80", "http://localhost:8080")
                     .AllowAnyMethod()
                     .AllowAnyHeader()
                     .AllowCredentials());

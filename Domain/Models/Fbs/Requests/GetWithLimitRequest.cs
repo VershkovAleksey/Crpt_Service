@@ -11,7 +11,7 @@ public class GetWithLimitRequest
     /// Параметр пагинации. Устанавливает предельное количество возвращаемых данных.
     /// </summary>
     [JsonProperty("limit")]
-    public int Limit { get; set; } = 100;
+    public int limit { get; set; } = 100;
 
     /// <summary>
     /// Параметр пагинации. Устанавливает значение, с которого надо получить следующий пакет данных.
@@ -19,5 +19,17 @@ public class GetWithLimitRequest
     /// Для следующих запросов необходимо брать значения из одноимённого поля в ответе.
     /// </summary>
     [JsonProperty("next")]
-    public long Next { get; set; } = 0;
+    public long next { get; set; } = 0;
+
+    /// <summary>
+    /// Дата начала периода в формате Unix timestamp. По умолчанию — дата за 30 дней до запроса. Часовой пояс — UTC
+    /// </summary>
+    public long dateFrom { get; set; } = GetDateTimeFrom();
+
+    private static long GetDateTimeFrom()
+    {
+        DateTime currentTime = DateTime.UtcNow.AddDays(-7);
+        return ((DateTimeOffset)currentTime).ToUnixTimeSeconds();
+    }
 }
+

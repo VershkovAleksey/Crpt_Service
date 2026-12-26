@@ -250,6 +250,7 @@ public class WbClient(ILogger<WbClient> logger)
         {
             logger.LogInformation("Достигнут лимит кол-ва запросов ждем 1 минуту");
             await Task.Delay(TimeSpan.FromMinutes(1));
+            _requestCount = 0;
         }
     }
 }

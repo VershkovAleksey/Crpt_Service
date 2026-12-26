@@ -38,7 +38,7 @@ public class Supplies
     /// ID склада назначения поставки. Если null, склад назначения не указан
     /// </summary>
     [JsonProperty("destinationOfficeId")]
-    public int DestinationOfficeId { get; set; }
+    public int? DestinationOfficeId { get; set; }
     
     /// <summary>
     /// Enum: 0 1
@@ -48,7 +48,7 @@ public class Supplies
     /// null — значение отсутствует
     /// </summary>
     [JsonProperty("crossBorderType")]
-    public int CrossBorderType { get; set; }
+    public int? CrossBorderType { get; set; }
     
     /// <summary>
     /// Признак B2B-продажи:
@@ -57,7 +57,7 @@ public class Supplies
     /// null — признак отсутствует, сборочные задания не добавлены к поставке
     /// </summary>
     [JsonProperty("isB2b")]
-    public bool IsB2B { get; set; }
+    public bool? IsB2B { get; set; }
     
     /// <summary>
     /// ID поставки
@@ -83,7 +83,7 @@ public class Supplies
     /// Если 0, рекомендуемый склад не определён
     /// </summary>
     [JsonProperty("recommendedWhId")]
-    public int RecommendedWhId { get; set; }
+    public int? RecommendedWhId { get; set; }
     
     /// <summary>
     /// Enum: 0 1 2 3
@@ -93,7 +93,7 @@ public class Supplies
     /// 3 — крупногабаритный товар (КГТ+)
     /// </summary>
     [JsonProperty("cargoType")]
-    public int CargoType { get; set; }
+    public int? CargoType { get; set; }
     
     /// <summary>
     /// Флаг закрытия поставки:
@@ -109,5 +109,5 @@ public class Supplies
     /// true — да
     /// </summary>
     [JsonProperty("isPickupPointShipmentAllowed")]
-    public bool IsPickupPointShipmentAllowed { get; set; }
+    public bool? IsPickupPointShipmentAllowed { get; set; }
 }

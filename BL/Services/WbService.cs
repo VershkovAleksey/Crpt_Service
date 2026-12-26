@@ -83,14 +83,15 @@ public class WbService(ILogger<WbService> logger, WbClient client) : IWbService
 
             ordersCount = currentResponse.Orders.Count;
             ordersList.Orders.AddRange(currentResponse.Orders);
-            request.Next = currentResponse.Next;
-        } while (ordersCount == request.Limit);
+            request.next = currentResponse.Next;
+        } while (ordersCount == request.limit);
 
         return ordersList.Orders;
     }
 
     private async Task ProcessExistSuppliesAsync(List<string> supplyIds, List<Order> ordersList, List<Order> assemblies)
     {
+        List<string> suppliesWithoutOrders = new(); 
         foreach (var supplyId in supplyIds)
         {
             //Получаем идентификаторы сборочных заданий(заказов) в поставке
@@ -100,7 +101,9 @@ public class WbService(ILogger<WbService> logger, WbClient client) : IWbService
             {
                 _logger.LogInformation(
                     "{service}.{method} Не найдено заказов в поставке {supplyId}",
-                    nameof(WbService), nameof(IWbService.CreateDailySupplies), supplyId);
+                    nameof(WbService), nameof(ProcessExistSuppliesAsync), supplyId);
+                
+                suppliesWithoutOrders.Add(supplyId);
                 continue;
             }
 
@@ -113,7 +116,13 @@ public class WbService(ILogger<WbService> logger, WbClient client) : IWbService
 
             //Выбираем из новых заказов те, что подходят к поставке по товару и СЦ
             // chrtId - размер\цвет, WarehouseId - идентификатор сортировчного центра
-            var assembliesToSupply = assemblies.Where(x => x.ChrtId == order.ChrtId && x.WarehouseId == order.WarehouseId).ToList();
+            var assembliesToSupply =
+                assemblies.Where(x => x.ChrtId == order.ChrtId && x.WarehouseId == order.WarehouseId).ToList();
+
+            if (assembliesToSupply.Count == 0)
+            {
+                continue;
+            }
 
             var request = new AddOrdersToSupplyRequest()
             {
@@ -134,6 +143,9 @@ public class WbService(ILogger<WbService> logger, WbClient client) : IWbService
             _logger.LogInformation("Успешно добавлено {count} сборочных заданий в поставку {name}",
                 request.Orders.Count, supplyId);
         }
+        
+        _logger.LogInformation("Обработано {count} сборочных заданий", supplyIds.Count);
+        _logger.LogInformation("Поставки без заказов: {supplyIds}", JsonConvert.SerializeObject(suppliesWithoutOrders));
     }
 
     private async Task<List<string>> GetSupplyIdsListAsync()
@@ -147,8 +159,8 @@ public class WbService(ILogger<WbService> logger, WbClient client) : IWbService
 
             suppliesCount = currentResponse.Supplies.Count;
             suppliesList.Supplies.AddRange(currentResponse.Supplies);
-            request.Next = currentResponse.Next;
-        } while (suppliesCount == request.Limit);
+            request.next = currentResponse.Next;
+        } while (suppliesCount == request.limit);
 
         return suppliesList.Supplies.Where(x => !x.Done).Select(x => x.Id).ToList();
     }

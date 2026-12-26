@@ -1,6 +1,7 @@
 using Abstractions.Infrastructure.Http;
 using Abstractions.Services;
 using Application.Extensions.Middlewares;
+using BL.Infrastructure;
 using BL.Infrastructure.Http;
 using BL.Services;
 
@@ -18,6 +19,8 @@ public static class ServiceCollectionExtension
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<INationalCatalogService, NationalCatalogService>();
         services.AddScoped<IWbService, WbService>();
+
+        services.AddHostedService<WbFbsBackgroundService>();
         return services;
     }
     
